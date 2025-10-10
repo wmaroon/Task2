@@ -32,11 +32,29 @@ public class GameEngine {
         if (guess == target) {
             gameWon = true;
             return new GuessResult(true, "Correct! You guessed it in " + attempts + " attempts.", attempts);
-        } else if (guess < target) {
-            return new GuessResult(false, "Too low! Try a higher number.", attempts);
-        } else {
-            return new GuessResult(false, "Too high! Try a lower number.", attempts);
+	}
+
+        int remaining = MAX_ATTEMPTS - attempts;
+
+	if (attempts >= MAX_ATTEMPTS) {
+            gameOver = true;
+            return new GuessResult(false, "Game Over! You've used all " + MAX_ATTEMPTS + " 		attempts. The number was " + target + ".", attempts);
         }
+
+	if (guess < target) {
+ 	   GuessResult result = new GuessResult(false,
+	            "Too low! Try a higher number. " + remaining + " attempts remaining",
+	            attempts);
+	    result.setRemainingAttempts(remaining);
+ 	   return result;
+	} else {
+	    GuessResult result = new GuessResult(false,
+	            "Too high! Try a lower number. " + remaining + " attempts remaining",
+	            attempts);
+	    result.setRemainingAttempts(remaining);
+	    return result;
+	}
+
     }
 
     public void reset() {
